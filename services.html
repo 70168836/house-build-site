@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Услуги — Строительство частных домов</title>
+  <link id="themeStylesheet" rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body onload="displayUser()">
+  <header>
+    <h1>Строительство частных домов</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">О компании</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="gallery.html">Проекты</a></li>
+      <li><a href="contact.html">Контакты</a></li>
+      <li><a href="profile.html">Личный кабинет</a></li>
+      <li><a href="login.html">Вход</a></li>
+    </ul>
+  </nav>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Введите ключевое слово">
+    <button onclick="performSearch()">Искать</button>
+  </div>
+  <div id="searchResults" class="search-results"></div>
+
+  <div class="container">
+    <div class="user-panel" id="userPanel" style="display:none;">
+      <div class="user-panel__info">
+        <div class="user-panel__label">Текущий пользователь</div>
+        <div class="user-panel__text" id="userDisplay"></div>
+      </div>
+      <button id="logoutBtn" class="btn user-panel__btn" onclick="logout()" style="display:none;">Выйти</button>
+    </div>
+
+    <h2>Услуги</h2>
+    <p>Компания предоставляет услуги для клиентов, которые планируют строительство частного дома, реконструкцию существующего здания или благоустройство участка. Каждый раздел содержит описание состава работ и форму подачи заявки.</p>
+
+    <div class="grid">
+      <div class="card service-card">
+        <h3>Проектирование домов</h3>
+        <p>Архитектурная концепция, планировка, инженерная логика и предварительная смета.</p>
+        <a href="#service-design" class="btn">Перейти к услуге</a>
+      </div>
+      <div class="card service-card">
+        <h3>Строительство под ключ</h3>
+        <p>Полный цикл работ: фундамент, коробка, кровля, инженерные сети и отделка.</p>
+        <a href="#service-build" class="btn">Перейти к услуге</a>
+      </div>
+      <div class="card service-card">
+        <h3>Реконструкция и ремонт</h3>
+        <p>Обновление существующего дома, перепланировка, утепление и замена коммуникаций.</p>
+        <a href="#service-renovation" class="btn">Перейти к услуге</a>
+      </div>
+      <div class="card service-card">
+        <h3>Ландшафтный дизайн</h3>
+        <p>Планировка участка, озеленение, дорожки, освещение, террасы и зоны отдыха.</p>
+        <a href="#service-landscape" class="btn">Перейти к услуге</a>
+      </div>
+    </div>
+
+    <section id="service-design" class="project-detail">
+      <h2>Проектирование домов</h2>
+      <p>На этапе проектирования формируется будущий облик здания, планировка, технические решения и предварительная стоимость строительства.</p>
+      <h3>Состав работ</h3>
+      <ul>
+        <li>Сбор требований заказчика: площадь, этажность, состав помещений, стиль, бюджет.</li>
+        <li>Анализ участка: рельеф, стороны света, подъездные пути и коммуникации.</li>
+        <li>Разработка планировочного решения и фасадной концепции.</li>
+        <li>Подготовка состава материалов и предварительной сметы.</li>
+      </ul>
+      <h3>Оставить заявку</h3>
+      <form class="contact-form" onsubmit="submitRequest(event, 'Проектирование домов')">
+        <label>ФИО</label><input type="text" class="requestName" required>
+        <label>Телефон</label><input type="tel" class="requestPhone" required>
+        <label>Комментарий</label><textarea class="requestComment" rows="4" required></textarea>
+        <button type="submit">Отправить заявку</button>
+      </form>
+      <p class="requestMessage"></p>
+    </section>
+
+    <section id="service-build" class="project-detail">
+      <h2>Строительство под ключ</h2>
+      <p>Услуга включает организацию всех основных этапов — от подготовки площадки до передачи готового дома заказчику.</p>
+      <h3>Состав работ</h3>
+      <ul>
+        <li>Подготовка участка и организация строительной площадки.</li>
+        <li>Устройство фундамента с учетом грунтов и проекта.</li>
+        <li>Возведение стен, перекрытий и кровли.</li>
+        <li>Монтаж электрики, отопления, водоснабжения и канализации.</li>
+        <li>Черновая и чистовая отделка по согласованному перечню работ.</li>
+      </ul>
+      <h3>Оставить заявку</h3>
+      <form class="contact-form" onsubmit="submitRequest(event, 'Строительство под ключ')">
+        <label>ФИО</label><input type="text" class="requestName" required>
+        <label>Телефон</label><input type="tel" class="requestPhone" required>
+        <label>Комментарий</label><textarea class="requestComment" rows="4" required></textarea>
+        <button type="submit">Отправить заявку</button>
+      </form>
+      <p class="requestMessage"></p>
+    </section>
+
+    <section id="service-renovation" class="project-detail">
+      <h2>Реконструкция и ремонт</h2>
+      <p>Реконструкция помогает адаптировать существующий дом под новые потребности семьи, повысить комфорт и продлить срок эксплуатации здания.</p>
+      <h3>Состав работ</h3>
+      <ul>
+        <li>Обследование текущего состояния здания.</li>
+        <li>Оценка несущих конструкций и инженерных сетей.</li>
+        <li>Разработка плана реконструкции или ремонта.</li>
+        <li>Утепление, перепланировка, замена коммуникаций и отделка.</li>
+      </ul>
+      <h3>Оставить заявку</h3>
+      <form class="contact-form" onsubmit="submitRequest(event, 'Реконструкция и ремонт')">
+        <label>ФИО</label><input type="text" class="requestName" required>
+        <label>Телефон</label><input type="tel" class="requestPhone" required>
+        <label>Комментарий</label><textarea class="requestComment" rows="4" required></textarea>
+        <button type="submit">Отправить заявку</button>
+      </form>
+      <p class="requestMessage"></p>
+    </section>
+
+    <section id="service-landscape" class="project-detail">
+      <h2>Ландшафтный дизайн</h2>
+      <p>Ландшафтный дизайн превращает участок в удобное пространство для отдыха, перемещения, парковки и обслуживания дома.</p>
+      <h3>Состав работ</h3>
+      <ul>
+        <li>Анализ участка, рельефа и существующих насаждений.</li>
+        <li>Функциональное зонирование территории.</li>
+        <li>Проектирование дорожек, освещения, террасы и зон отдыха.</li>
+        <li>Подбор растений и материалов благоустройства.</li>
+      </ul>
+      <h3>Оставить заявку</h3>
+      <form class="contact-form" onsubmit="submitRequest(event, 'Ландшафтный дизайн')">
+        <label>ФИО</label><input type="text" class="requestName" required>
+        <label>Телефон</label><input type="tel" class="requestPhone" required>
+        <label>Комментарий</label><textarea class="requestComment" rows="4" required></textarea>
+        <button type="submit">Отправить заявку</button>
+      </form>
+      <p class="requestMessage"></p>
+    </section>
+
+    <h2>Полезные статьи</h2>
+    <article>
+      <h3>Как выбрать строительные материалы</h3>
+      <p>Выбор материалов влияет на долговечность, стоимость и эксплуатационные расходы дома. Газобетон подходит для энергоэффективных домов, кирпич — для капитального строительства, а каркасная технология — для быстрого возведения и снижения бюджета.</p>
+    </article>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Строительство частных домов. Все права защищены.</p>
+  </footer>
+  <div class="accessibility-toggle" onclick="toggleAccessibility()" title="Переключить режим для слабовидящих">A</div>
+</body>
+</html>

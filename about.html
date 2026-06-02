@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О компании — Строительство частных домов</title>
+  <link id="themeStylesheet" rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body onload="displayUser()">
+  <header>
+    <h1>Строительство частных домов</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">О компании</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="gallery.html">Проекты</a></li>
+      <li><a href="contact.html">Контакты</a></li>
+      <li><a href="profile.html">Личный кабинет</a></li>
+      <li><a href="login.html">Вход</a></li>
+    </ul>
+  </nav>
+  <!-- Search bar at top of page -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Введите ключевое слово">
+    <button onclick="performSearch()">Искать</button>
+  </div>
+  <div id="searchResults" class="search-results"></div>
+  <div class="container">
+    <div class="user-panel" id="userPanel" style="display:none;">
+      <div class="user-panel__info">
+        <div class="user-panel__label">Текущий пользователь</div>
+        <div class="user-panel__text" id="userDisplay"></div>
+      </div>
+      <button id="logoutBtn" class="btn user-panel__btn" onclick="logout()" style="display:none;">Выйти</button>
+    </div>
+    <h2>О нашей компании</h2>
+    <p>Наша компания специализируется на проектировании и строительстве индивидуальных жилых домов на протяжении более 15 лет. Мы берем на себя весь цикл работ — от идеи и проектирования до сдачи объекта «под ключ».</p>
+    <p>В работе мы руководствуемся принципами качества, надежности и прозрачности. Мы тщательно планируем каждый этап, чтобы обеспечить соблюдение сроков и бюджета. Наши клиенты ценят наш индивидуальный подход и профессионализм.</p>
+    <h3>Наша миссия</h3>
+    <p>Создавать комфортные и современные жилые пространства, отвечающие потребностям и мечтам наших клиентов. Мы стремимся привнести инновации в традиционное строительство, внедряя энергоэффективные решения и экологичные технологии.</p>
+    <h3>Наши ценности</h3>
+    <ul>
+      <li>Ответственность перед клиентами и обществом</li>
+      <li>Высокие стандарты качества</li>
+      <li>Постоянное развитие и инновации</li>
+      <li>Честность и прозрачность</li>
+    </ul>
+    <h3>История развития</h3>
+    <p>Компания была основана в 2011 году группой энтузиастов, объединенных желанием строить дома мечты. Сегодня в нашем портфолио сотни успешных проектов — от уютных коттеджей до больших загородных резиденций.</p>
+    <h3>Наши достижения</h3>
+    <p>Мы гордимся тем, что являемся лауреатами профессиональных конкурсов в сфере малоэтажного строительства. Наш опыт и компетенции позволяют нам решать задачи любой сложности.</p>
+  </div>
+  <footer>
+    <p>&copy; 2026 Строительство частных домов. Все права защищены.</p>
+  </footer>
+  <div class="accessibility-toggle" onclick="toggleAccessibility()" title="Переключить режим для слабовидящих">A</div>
+</body>
+</html>

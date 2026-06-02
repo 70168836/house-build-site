@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет — Строительство частных домов</title>
+  <link id="themeStylesheet" rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body onload="displayUser(); loadProfile(); showManagerCabinetLink();">
+  <header>
+    <h1>Строительство частных домов</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">О компании</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="gallery.html">Проекты</a></li>
+      <li><a href="contact.html">Контакты</a></li>
+      <li><a href="profile.html">Личный кабинет</a></li>
+      <li><a href="login.html">Вход</a></li>
+    </ul>
+  </nav>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Введите ключевое слово">
+    <button onclick="performSearch()">Искать</button>
+  </div>
+  <div id="searchResults" class="search-results"></div>
+
+  <div class="container">
+    <div class="user-panel" id="userPanel" style="display:none;">
+      <div class="user-panel__info">
+        <div class="user-panel__label">Текущий пользователь</div>
+        <div class="user-panel__text" id="userDisplay"></div>
+      </div>
+      <button id="logoutBtn" class="btn user-panel__btn" onclick="logout()" style="display:none;">Выйти</button>
+    </div>
+    <h2>Личный кабинет</h2>
+    <p>В личном кабинете пользователь может редактировать основные данные профиля. Эти сведения используются для предварительного заполнения заявок и связи с клиентом.</p>
+
+    <div class="project-detail">
+      <h3>Профиль пользователя</h3>
+      <form class="contact-form" onsubmit="saveProfile(event)">
+        <label for="profileFullName">ФИО</label>
+        <input type="text" id="profileFullName" placeholder="Иванов Иван Иванович">
+
+        <label for="profileBirthDate">Дата рождения</label>
+        <input type="date" id="profileBirthDate">
+
+        <label for="profilePhone">Телефон</label>
+        <input type="tel" id="profilePhone" placeholder="+7 (999) 000-00-00">
+
+        <label for="profileEmail">Email</label>
+        <input type="email" id="profileEmail" placeholder="example@mail.ru">
+
+        <label for="profileCity">Город</label>
+        <input type="text" id="profileCity" placeholder="Москва">
+
+        <label for="profileAddress">Адрес участка или объекта</label>
+        <input type="text" id="profileAddress" placeholder="Район, поселок, улица">
+
+        <label for="profileComment">Комментарий</label>
+        <textarea id="profileComment" rows="4" placeholder="Например: нужен дом для постоянного проживания, участок 8 соток"></textarea>
+
+        <button type="submit">Сохранить профиль</button>
+      </form>
+      <p id="profileMessage"></p>
+    </div>
+
+    <div id="managerCabinetLink" class="project-detail" style="display:none;">
+      <h3>Панель менеджера</h3>
+      <p>Менеджер может просматривать заявки клиентов, менять статус, редактировать и удалять обращения.</p>
+      <a href="manager.html" class="btn">Перейти к заявкам</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Строительство частных домов. Все права защищены.</p>
+  </footer>
+  <div class="accessibility-toggle" onclick="toggleAccessibility()" title="Переключить режим для слабовидящих">A</div>
+</body>
+</html>

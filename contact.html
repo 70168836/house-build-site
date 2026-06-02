@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — Строительство частных домов</title>
+  <link id="themeStylesheet" rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body onload="displayUser()">
+  <header>
+    <h1>Строительство частных домов</h1>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="about.html">О компании</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="gallery.html">Проекты</a></li>
+      <li><a href="contact.html">Контакты</a></li>
+      <li><a href="profile.html">Личный кабинет</a></li>
+      <li><a href="login.html">Вход</a></li>
+    </ul>
+  </nav>
+  <!-- Search bar at top of page -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Введите ключевое слово">
+    <button onclick="performSearch()">Искать</button>
+  </div>
+  <div id="searchResults" class="search-results"></div>
+  <div class="container">
+    <div class="user-panel" id="userPanel" style="display:none;">
+      <div class="user-panel__info">
+        <div class="user-panel__label">Текущий пользователь</div>
+        <div class="user-panel__text" id="userDisplay"></div>
+      </div>
+      <button id="logoutBtn" class="btn user-panel__btn" onclick="logout()" style="display:none;">Выйти</button>
+    </div>
+    <h2>Контакты</h2>
+    <p>Вы можете связаться с нами по указанным ниже контактам или отправить сообщение через форму обратной связи.</p>
+    <ul>
+      <li><strong>Адрес:</strong> г. Москва, ул. Примерная, дом 10</li>
+      <li><strong>Телефон:</strong> +7 (495) 123-45-67</li>
+      <li><strong>Email:</strong> info@housebuild.ru</li>
+      <li><strong>Режим работы:</strong> Пн–Пт 09:00–18:00</li>
+    </ul>
+    <h3>Форма обратной связи</h3>
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Спасибо за ваше сообщение! Мы свяжемся с вами в ближайшее время.'); this.reset();">
+      <label for="name">Ваше имя</label>
+      <input type="text" id="name" name="name" required>
+      <label for="email">Ваш email</label>
+      <input type="email" id="email" name="email" required>
+      <label for="message">Сообщение</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+      <button type="submit">Отправить</button>
+    </form>
+  </div>
+  <footer>
+    <p>&copy; 2026 Строительство частных домов. Все права защищены.</p>
+  </footer>
+  <div class="accessibility-toggle" onclick="toggleAccessibility()" title="Переключить режим для слабовидящих">A</div>
+</body>
+</html>
